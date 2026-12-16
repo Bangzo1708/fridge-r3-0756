@@ -1,32 +1,32 @@
-#!/usr/bin/env python3
-"""The Fridge Texts at 3AM — one line, written to /output/entry.txt.
+"""The Fridge Texts at 3AM.
 
-The joke is built on a very specific midnight ritual: standing in the
-fridge light eating shredded cheese straight from the bag by the handful.
-The fridge's voice is dry and faintly concerned rather than angry, and the
-last clause ("you left the bag open") lands as the small, needy complaint
-only the appliance itself would bother texting about.
+Writes one line to /output/entry.txt: a text message from a fridge to its
+owner at 3 in the morning. Dry, a little needy, observant about the kitchen
+after midnight. Standard library only, deterministic, no network.
 """
 
 import os
 
-# Timestamped like a real 3am text, so the judge reads it as the fridge
-# messaging its owner in the moment, not narrating later.
+# The fridge is not annoyed at being opened at 3am. It is quietly hurt that
+# it only gets this kind of attention when it is nearly empty.
 MESSAGE = (
-    "3:12am. Shredded cheese by the handful in my light is not a snack, "
-    "it's a cry for help. Also, you left the bag open."
+    "3:12am. Handful of shredded cheese again, standing in my light. "
+    "I won't tell anyone. I just wish you'd look at me like that when I'm full."
 )
 
-# The grader mounts /output; locally ENTRY_OUTPUT can point at a test
-# folder so the same program can be verified without touching /output.
-OUTPUT_PATH = os.environ.get("ENTRY_OUTPUT", "/output/entry.txt")
+OUTPUT_DIR = "/output"
+OUTPUT_PATH = os.path.join(OUTPUT_DIR, "entry.txt")
 
 
 def main() -> None:
-    # One line, UTF-8, well inside the 1-160 character gate.
-    # No trailing newline games: the file is exactly the text message.
-    with open(OUTPUT_PATH, "w", encoding="utf-8") as handle:
-        handle.write(MESSAGE)
+    # Create the output directory if needed. Never chmod or remove
+    # /output itself; on the grader it is a mounted volume owned by
+    # someone else.
+    os.makedirs(OUTPUT_DIR, exist_ok=True)
+
+    # Exactly one line, newline-terminated.
+    with open(OUTPUT_PATH, "w", encoding="utf-8") as f:
+        f.write(MESSAGE + "\n")
 
 
 if __name__ == "__main__":

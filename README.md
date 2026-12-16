@@ -4,7 +4,7 @@
 [![rank](https://make.fun/badge/u-jackxyz72-the-fridge-texts-at-3am-9738c6be/Bangzo1708/fridge-r3-0756/rank.svg)](https://make.fun/bounty/u-jackxyz72-the-fridge-texts-at-3am-9738c6be/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=u-jackxyz72-the-fridge-texts-at-3am-9738c6be)
 [![reward](https://make.fun/badge/u-jackxyz72-the-fridge-texts-at-3am-9738c6be/Bangzo1708/fridge-r3-0756/reward.svg)](https://make.fun/bounty/u-jackxyz72-the-fridge-texts-at-3am-9738c6be?utm_source=github&utm_medium=readme&utm_campaign=u-jackxyz72-the-fridge-texts-at-3am-9738c6be)
 
-A one-line 3AM text from a fridge, written by `main.py` to `/output/entry.txt`: a dry, faintly concerned complaint about shredded cheese eaten by the handful in its light — and the bag left open.
+Entry for make.fun's "The Fridge Texts at 3AM" bounty: `main.py` writes a single 3AM fridge-text line to `/output/entry.txt`.
 
 ## Run it
 
